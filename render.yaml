@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: swingtrade-pro-zerodha
+    runtime: python
+    region: singapore
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: KITE_API_KEY
+        sync: false
+      - key: KITE_API_SECRET
+        sync: false
+      - key: TERMINAL_USER
+        sync: false
+      - key: TERMINAL_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
