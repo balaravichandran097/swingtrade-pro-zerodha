@@ -1,0 +1,7 @@
+flask
+kiteconnect
+pandas
+python-dotenv
+apscheduler<4
+requests
+gunicorn>=22,<25
